@@ -202,3 +202,9 @@ Firebase Auth emulator and a local PostgreSQL with `setup.sql`.
 
 If an administrator was registered but store setup was never finished, `supabase/scripts/reset_initial_setup.sql`
 resets the claim (it refuses to run once a store exists).
+
+## Native Flutter app (Android)
+
+`flutter-app/` is a native Flutter version of the POS: Firebase sign-in, Supabase data,
+with Login, store registration, Dashboard, Cashier, Products and Today's Menu.
+Download it from Releases → **flutter-apk-latest**. See `flutter-app/README.md`.

@@ -1,0 +1,14 @@
+.dart_tool/
+.packages
+build/
+.flutter-plugins
+.flutter-plugins-dependencies
+pubspec.lock
+# Platform folders are generated in CI by `flutter create` (see tool/prepare_android.sh)
+android/
+ios/
+linux/
+macos/
+windows/
+web/
+test/widget_test.dart
