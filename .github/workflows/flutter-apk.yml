@@ -4,7 +4,7 @@ name: Build Flutter APK
 
 on:
   push:
-    branches: [main, claude/practical-goodall-lq98ur]
+    branches: [main, claude/practical-goodall-lq98ur, claude/jolly-davinci-hs0kia]
     paths: ['flutter-app/**', '.github/workflows/flutter-apk.yml']
   workflow_dispatch:
 
