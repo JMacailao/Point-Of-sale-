@@ -2,8 +2,9 @@ import { session, loadStatus, loadContext } from '../session.js'
 import { rpc, uploadImage } from '../api.js'
 import {
   auth, createUserWithEmailAndPassword, deleteUser, signInWithEmailAndPassword, sendPasswordResetEmail,
-  setRemember, signOut, firebaseMessage,
+  setRemember, signOut, firebaseMessage, signInWithGoogle,
 } from '../firebase.js'
+import { isNativeApp } from '../native.js'
 import {
   esc, icon, field, passwordInput, showErrors, setBusy, EMAIL_RE, passwordProblems, options, BUSINESS_TYPES,
   TIMEZONES, imagePicker, bindImagePicker,
@@ -24,12 +25,21 @@ const iconPassword = (id, ph, ac) => `<div class="with-icon pw-wrap">${icon('loc
   <button type="button" class="pw-toggle" data-toggle-pw="${id}" aria-label="Show password">${icon('eye')}</button></div>`
 const steps = (n) => `<ol class="steps">${['Administrator', 'Store', 'Done'].map((l, i) =>
   `<li class="${i + 1 < n ? 'done' : i + 1 === n ? 'current' : ''}"><span class="n">${i + 1 < n ? '✓' : i + 1}</span>${l}${i < 2 ? '<span class="line"></span>' : ''}</li>`).join('')}</ol>`
+// Google sign-in runs in a browser popup, which the Android app's web view cannot open,
+// so the app keeps email + password there.
+const googleEnabled = () => !isNativeApp()
+const GOOGLE_LOGO = '<svg class="google-logo" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="m6.3 14.7 6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>'
+const googleButton = (label) => (googleEnabled()
+  ? `<button type="button" class="btn btn-secondary btn-block btn-lg btn-google" id="google">${GOOGLE_LOGO}${esc(label)}</button>
+     <div class="auth-divider"><span>or use your email</span></div>`
+  : '')
 const errorBox = (msg) => (msg ? `<p class="alert alert-error" role="alert">${esc(msg)}</p>` : '')
 
 // ---------------------------------------------------------------- STEP 1
 export function renderAdminStep(app, navigate) {
   const card = layout(app, `${steps(1)}
     <h2 style="font-size:18px">Welcome! Let's set up your POS.</h2><p class="sub">Create your administrator account to get started.</p>
+    ${googleButton('Continue with Google')}
     <form id="f" class="stack" novalidate>
       ${iconInput('mail', 'email', 'email', 'Email Address', 'email')}
       ${iconPassword('password', 'Password', 'new-password')}
@@ -38,6 +48,42 @@ export function renderAdminStep(app, navigate) {
       <div id="err"></div>
       <button class="btn btn-primary btn-block btn-lg" type="submit">Create Administrator Account</button>
     </form>`)
+  // Claims the administrator role for the signed-in account, or removes/signs out
+  // that account if the claim fails (someone else claimed first, ...).
+  const claimAdmin = async (user, isNewUser, fullName = null) => {
+    try {
+      await rpc('claim_initial_admin_self', fullName ? { p_full_name: fullName } : {})
+    } catch (err) {
+      if (isNewUser) await deleteUser(user).catch(() => signOut(auth))
+      else await signOut(auth)
+      throw err
+    }
+    await loadStatus()
+    await loadContext()
+    await rpc('record_auth_event', { p_action: 'login' }).catch(() => {})
+    session.busyAuth = false
+    navigate('setup')
+  }
+  const adminFailed = async (btn, err) => {
+    session.busyAuth = false
+    setBusy(btn, false)
+    if (err.code === 'SETUP_ALREADY_CLAIMED') { await loadStatus(); return navigate('login') }
+    card.querySelector('#err').innerHTML = errorBox(err.code?.startsWith?.('auth/') ? firebaseMessage(err) : err.message)
+  }
+  card.querySelector('#google')?.addEventListener('click', async (e) => {
+    const btn = e.currentTarget
+    card.querySelector('#err').innerHTML = ''
+    setBusy(btn, true, 'Waiting for Google…')
+    session.busyAuth = true
+    try {
+      const status = await loadStatus()
+      if (status.adminClaimed) { session.busyAuth = false; return navigate('login') }
+      await setRemember(true)
+      const { user, isNewUser } = await signInWithGoogle({ allowRedirect: false })
+      btn.innerHTML = '<span class="spinner"></span> Creating account…'
+      await claimAdmin(user, isNewUser, user.displayName)
+    } catch (err) { await adminFailed(btn, err) }
+  })
   card.querySelector('#f').onsubmit = async (e) => {
     e.preventDefault()
     const email = card.querySelector('#email').value.trim().toLowerCase()
@@ -60,23 +106,8 @@ export function renderAdminStep(app, navigate) {
       if (status.adminClaimed) { session.busyAuth = false; return navigate('login') }
       await setRemember(true)
       const { user } = await createUserWithEmailAndPassword(auth, email, pw)
-      try {
-        await rpc('claim_initial_admin_self', {})
-      } catch (err) {
-        await deleteUser(user).catch(() => signOut(auth)) // lost the race or failed: remove the account
-        throw err
-      }
-      await loadStatus()
-      await loadContext()
-      await rpc('record_auth_event', { p_action: 'login' }).catch(() => {})
-      session.busyAuth = false
-      navigate('setup')
-    } catch (err) {
-      session.busyAuth = false
-      setBusy(btn, false)
-      if (err.code === 'SETUP_ALREADY_CLAIMED') { await loadStatus(); return navigate('login') }
-      card.querySelector('#err').innerHTML = errorBox(err.code?.startsWith?.('auth/') ? firebaseMessage(err) : err.message)
-    }
+      await claimAdmin(user, true) // lost the race or failed: the new account is removed
+    } catch (err) { await adminFailed(btn, err) }
   }
 }
 
@@ -158,6 +189,7 @@ export function renderWelcome(app, navigate) {
 // ----------------------------------------------------------------- LOGIN
 export function renderLogin(app) {
   const card = layout(app, `<p class="sub" style="text-align:center;margin-top:-12px">Welcome back! Sign in to continue.</p>
+    ${googleButton('Sign in with Google')}
     <form id="f" class="stack" novalidate>
       ${iconInput('mail', 'email', 'email', 'Email Address', 'username')}
       ${iconPassword('password', 'Password', 'current-password')}
@@ -167,6 +199,23 @@ export function renderLogin(app) {
       <button class="btn btn-primary btn-block btn-lg" type="submit">Login</button>
       ${session.status?.setupCompleted ? '<p style="text-align:center" class="small">New business? <a href="#/register">Create a store account</a></p>' : ''}
     </form>`, { store: session.status?.store })
+  card.querySelector('#google')?.addEventListener('click', async (e) => {
+    const btn = e.currentTarget
+    card.querySelector('#err').innerHTML = ''
+    session.authMessage = null
+    setBusy(btn, true, 'Waiting for Google…')
+    try {
+      await setRemember(card.querySelector('#remember').checked)
+      session.freshLogin = true
+      await signInWithGoogle()
+      // onAuthStateChanged (main.js) verifies the account with Supabase and routes:
+      // a Google account with no store yet continues to store registration.
+    } catch (err) {
+      session.freshLogin = false
+      setBusy(btn, false)
+      card.querySelector('#err').innerHTML = errorBox(firebaseMessage(err))
+    }
+  })
   card.querySelector('#f').onsubmit = async (e) => {
     e.preventDefault()
     const email = card.querySelector('#email').value.trim()
@@ -228,6 +277,7 @@ export function renderRegister(app, navigate, logout) {
     <h2 style="font-size:18px">${finishing ? 'Finish creating your store' : 'Create your store account'}</h2>
     <p class="sub">${finishing ? 'Your login is ready. Tell us about your store to continue.'
       : 'Start your own POS in a minute. Your products, sales and staff are private to your store.'}</p>
+    ${finishing ? '' : googleButton('Sign up with Google')}
     <form id="f" class="stack" novalidate>
       <p class="section-label" style="margin-bottom:0">Your account</p>
       ${field('Your Name', '<input id="full_name" class="input" maxlength="120" autocomplete="name">', { id: 'full_name', required: true })}
@@ -251,6 +301,23 @@ export function renderRegister(app, navigate, logout) {
       ${finishing ? '' : '<p style="text-align:center" class="small">Already have an account? <a href="#/login">Sign in</a></p>'}
     </form>`, { wide: true, subtitle: 'New store registration' })
   card.querySelector('#out')?.addEventListener('click', logout)
+  if (finishing && auth.currentUser.displayName) card.querySelector('#full_name').value = auth.currentUser.displayName
+  card.querySelector('#google')?.addEventListener('click', async (e) => {
+    const btn = e.currentTarget
+    card.querySelector('#err').innerHTML = ''
+    setBusy(btn, true, 'Waiting for Google…')
+    try {
+      await setRemember(true)
+      session.freshLogin = true
+      await signInWithGoogle()
+      // onAuthStateChanged (main.js): an existing account goes to its store; a new one
+      // comes back here with only the store part to fill in.
+    } catch (err) {
+      session.freshLogin = false
+      setBusy(btn, false)
+      card.querySelector('#err').innerHTML = errorBox(firebaseMessage(err))
+    }
+  })
   card.querySelector('#f').onsubmit = async (e) => {
     e.preventDefault()
     const v = (id) => card.querySelector(`#${id}`)?.value.trim() ?? ''

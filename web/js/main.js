@@ -96,6 +96,9 @@ setSessionErrorHandler(async (err) => {
 })
 
 async function boot() {
+  try { // set before a Google sign-in redirect, which reloads the page
+    if (sessionStorage.getItem('pos.freshLogin')) { session.freshLogin = true; sessionStorage.removeItem('pos.freshLogin') }
+  } catch { /* ignore */ }
   try {
     await loadStatus()
   } catch (err) {

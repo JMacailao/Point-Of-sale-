@@ -1,7 +1,7 @@
 import { rpc, uploadImage } from '../api.js'
 import { session, can, store } from '../session.js'
 import { pageHead } from '../layout.js'
-import { changePassword, firebaseMessage } from '../firebase.js'
+import { changePassword, firebaseMessage, hasPassword } from '../firebase.js'
 import { printReceipt } from '../receipt.js'
 import { openCameraScanner, cameraSupported } from '../scanner.js'
 import { bluetoothSupported, savedPrinter, isConnected, choosePrinter, forgetPrinter, reconnect, printMethod, setPrintMethod, nativeBluetooth } from '../btprinter.js'
@@ -259,9 +259,10 @@ export async function render(main, params) {
     root.innerHTML = `<div class="split split-even" style="max-width:860px">
       ${panel('My Profile', `<form id="pf" class="stack">${field('Email', `<input class="input" value="${esc(u.email)}" disabled>`)}${field('Role', `<input class="input" value="${esc(session.ctx.role?.name)}" disabled>`)}
         ${field('Full Name', `<input id="full_name" class="input" maxlength="120" value="${esc(u.fullName)}">`, { id: 'full_name' })}<button class="btn btn-primary" type="submit">Save Profile</button></form>`)}
-      ${panel('Change Password', `<form id="cp" class="stack" novalidate>${field('Current password', passwordInput('current'), { id: 'current' })}
+      ${hasPassword() ? panel('Change Password', `<form id="cp" class="stack" novalidate>${field('Current password', passwordInput('current'), { id: 'current' })}
         ${field('New password', passwordInput('next', 'new-password'), { id: 'next' })}${field('Confirm new password', passwordInput('confirm', 'new-password'), { id: 'confirm' })}
-        <button class="btn btn-primary" type="submit">Change Password</button></form>`)}</div>`
+        <button class="btn btn-primary" type="submit">Change Password</button></form>`)
+        : panel('Password', '<p class="muted">You sign in with Google, so there is no password to change here. Manage it in your Google account.</p>')}</div>`
     root.querySelector('#pf').onsubmit = async (e) => {
       e.preventDefault()
       const name = root.querySelector('#full_name').value.trim()
@@ -270,7 +271,7 @@ export async function render(main, params) {
       setBusy(btn, true)
       try { await rpc('update_my_profile', { p_full_name: name }); session.ctx.user.fullName = name; toast.success('Profile updated') } catch (err) { toast.error(err) } finally { setBusy(btn, false) }
     }
-    root.querySelector('#cp').onsubmit = async (e) => {
+    root.querySelector('#cp')?.addEventListener('submit', async (e) => {
       e.preventDefault()
       const v = (id) => root.querySelector(`#${id}`).value
       const errs = {}
@@ -288,7 +289,7 @@ export async function render(main, params) {
         if (['auth/invalid-credential', 'auth/wrong-password', 'auth/invalid-login-credentials'].includes(err?.code)) showErrors(root, { current: 'Current password is incorrect.' })
         else toast.error(firebaseMessage(err))
       } finally { setBusy(btn, false) }
-    }
+    })
   }
 
   function auditTab(root) {

@@ -2,7 +2,7 @@
 
 A point-of-sale web app built with **plain HTML, CSS and JavaScript** — no build step, no npm, no server.
 
-- **Login:** Firebase Authentication (email + password, password reset)
+- **Login:** Firebase Authentication (Google sign-in, or email + password with password reset)
 - **Data:** Supabase PostgreSQL (products, stock, sales, expenses, users, settings, audit log)
 - **Images:** Supabase Storage (store logo, product pictures)
 
@@ -46,11 +46,14 @@ Without this step the app shows *"Supabase did not accept the Firebase sign-in"*
 ### 3. Firebase
 
 1. **Authentication → Sign-in method:** Email/Password must be **enabled** (it is).
+   For the **Sign in with Google** button, also enable **Google** (Add new provider → Google →
+   Enable, pick a support email → Save). Until then the button shows *"This sign-in method is disabled in Firebase"*.
 2. **Authentication → Settings → User actions:** keep **"Enable create (sign-up)" ON** —
    the setup wizard and the Users page create accounts from the browser. A stranger who signs up
    gets no access: the database only lets in people an administrator added.
 3. **Authentication → Settings → Authorized domains:** add the domain where you host the app
    (e.g. `my-pos.netlify.app`). `localhost` is already there.
+   Google sign-in only works on authorized domains (*"This website is not an authorized domain"* otherwise).
 
 ### 4. Put the website online
 
@@ -150,6 +153,10 @@ details (logo optional) → **Go to Dashboard**. From then on everyone sees the 
   *today's* menu (store time zone), so it can be posted once and reused; **Reset link** makes the old link stop working.
   Only names, descriptions, pictures and selling prices are shown — never cost or stock counts.
 - **Users:** create staff (Firebase emails them a password-setup link), roles, activate/deactivate, activity log.
+- **Google sign-in** (website only): *Sign in with Google* on the login, sign-up and first-run screens.
+  A Google account the store doesn't know yet goes to *Create your store* (its own new store). Staff added on the
+  Users page with a Gmail address can use Google instead of their password: Firebase keeps it the same account.
+  The Android app keeps email + password, because Google blocks its sign-in page inside app web views.
 - **Revenue & Sales:** filters, details, full refunds with restock, receipt reprint (58mm / 80mm / A4), CSV export.
 - **Expenses:** add/edit with audit history, void instead of delete, filters, export.
 - **Reports:** daily/weekly/monthly/annual gross sales, discounts, refunds, net sales, tax, cost of goods (from cost at time of sale),
