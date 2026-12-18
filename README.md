@@ -3,6 +3,7 @@
 A point-of-sale web app built with **plain HTML, CSS and JavaScript** — no build step, no npm, no server.
 
 - **Login:** Firebase Authentication (Google sign-in, or email + password with password reset)
+- **Phone app:** a React Native (Expo) app in [`mobile/`](mobile/README.md) on the same accounts and data
 - **Data:** Supabase PostgreSQL (products, stock, sales, expenses, users, settings, audit log)
 - **Images:** Supabase Storage (store logo, product pictures)
 
