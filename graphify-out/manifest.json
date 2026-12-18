@@ -1,0 +1,350 @@
+{
+  ".github/workflows/android-apk.yml": {
+    "mtime": 1797614768.3117018,
+    "seen": 1797615029.5915961,
+    "ast_hash": "254ca31280dab6e018217c3ee3d9493a",
+    "semantic_hash": "254ca31280dab6e018217c3ee3d9493a"
+  },
+  "android-app/android/app/build.gradle": {
+    "mtime": 1797614768.3119588,
+    "seen": 1797615029.5916028,
+    "ast_hash": "b5b8be6fcbb11d79aa32e2fcf5b1a860",
+    "semantic_hash": "b5b8be6fcbb11d79aa32e2fcf5b1a860"
+  },
+  "android-app/android/app/capacitor.build.gradle": {
+    "mtime": 1797614768.3119588,
+    "seen": 1797615029.591605,
+    "ast_hash": "b863e425fbde80251bd3c68ac8ccba02",
+    "semantic_hash": "b863e425fbde80251bd3c68ac8ccba02"
+  },
+  "android-app/android/app/src/androidTest/java/com/getcapacitor/myapp/ExampleInstrumentedTest.java": {
+    "mtime": 1797614768.3120408,
+    "seen": 1797615029.5916064,
+    "ast_hash": "fbaf7cc870c663eb52dcf218531c439d",
+    "semantic_hash": "fbaf7cc870c663eb52dcf218531c439d"
+  },
+  "android-app/android/app/src/main/java/com/pointofsale/pos/MainActivity.java": {
+    "mtime": 1797614768.3121138,
+    "seen": 1797615029.5916073,
+    "ast_hash": "9e2913edf9cb8a7eac3d4c2211340069",
+    "semantic_hash": "9e2913edf9cb8a7eac3d4c2211340069"
+  },
+  "android-app/android/app/src/main/java/com/pointofsale/pos/PosBluetoothPlugin.java": {
+    "mtime": 1797614768.3121405,
+    "seen": 1797615029.5916085,
+    "ast_hash": "bdd978bba0531b58ff0f9f3e11a47cee",
+    "semantic_hash": "bdd978bba0531b58ff0f9f3e11a47cee"
+  },
+  "android-app/android/app/src/main/java/com/pointofsale/pos/PosDevicePlugin.java": {
+    "mtime": 1797614768.3121405,
+    "seen": 1797615029.5916097,
+    "ast_hash": "1f696b05fef02dc88df026034f501f10",
+    "semantic_hash": "1f696b05fef02dc88df026034f501f10"
+  },
+  "android-app/android/app/src/test/java/com/getcapacitor/myapp/ExampleUnitTest.java": {
+    "mtime": 1797614768.313762,
+    "seen": 1797615029.5916104,
+    "ast_hash": "e91b4501c14da821682fa5c26a16d616",
+    "semantic_hash": "e91b4501c14da821682fa5c26a16d616"
+  },
+  "android-app/android/build.gradle": {
+    "mtime": 1797614768.313762,
+    "seen": 1797615029.5916111,
+    "ast_hash": "edcd663b51acb2986e22ef151e00036f",
+    "semantic_hash": "edcd663b51acb2986e22ef151e00036f"
+  },
+  "android-app/android/capacitor.settings.gradle": {
+    "mtime": 1797614768.313762,
+    "seen": 1797615029.5916119,
+    "ast_hash": "455ebb7f9fe84a6974da6bdae43097c2",
+    "semantic_hash": "455ebb7f9fe84a6974da6bdae43097c2"
+  },
+  "android-app/android/gradlew": {
+    "mtime": 1797614768.314064,
+    "seen": 1797615029.5916128,
+    "ast_hash": "f092910dfa8e47c5a37a452c3f6baf8a",
+    "semantic_hash": "f092910dfa8e47c5a37a452c3f6baf8a"
+  },
+  "android-app/android/settings.gradle": {
+    "mtime": 1797614768.314064,
+    "seen": 1797615029.5916138,
+    "ast_hash": "f6cd925b3f859e23c3d819fe2459e0e4",
+    "semantic_hash": "f6cd925b3f859e23c3d819fe2459e0e4"
+  },
+  "android-app/android/variables.gradle": {
+    "mtime": 1797614768.314064,
+    "seen": 1797615029.5916145,
+    "ast_hash": "7f844007d51d16140dbd0903de821b18",
+    "semantic_hash": "7f844007d51d16140dbd0903de821b18"
+  },
+  "android-app/capacitor.config.json": {
+    "mtime": 1797614768.314064,
+    "seen": 1797615029.5916152,
+    "ast_hash": "f53eb1a2e92475a33fc502ae83cd29d9",
+    "semantic_hash": "f53eb1a2e92475a33fc502ae83cd29d9"
+  },
+  "android-app/package.json": {
+    "mtime": 1797614768.314064,
+    "seen": 1797615029.5916157,
+    "ast_hash": "73e5030a38bf124ca34d4f7ce41bf588",
+    "semantic_hash": "73e5030a38bf124ca34d4f7ce41bf588"
+  },
+  "firebase.json": {
+    "mtime": 1797614768.314064,
+    "seen": 1797615029.5916169,
+    "ast_hash": "cf80214e7f012ca0234aaec939fa5860",
+    "semantic_hash": "cf80214e7f012ca0234aaec939fa5860"
+  },
+  "supabase/reset.sql": {
+    "mtime": 1797614768.314064,
+    "seen": 1797615029.5916173,
+    "ast_hash": "964bc67d9d4e86b4cdc19c475a6e44e4",
+    "semantic_hash": "964bc67d9d4e86b4cdc19c475a6e44e4"
+  },
+  "supabase/scripts/reset_initial_setup.sql": {
+    "mtime": 1797614768.3146424,
+    "seen": 1797615029.591618,
+    "ast_hash": "bbd9907edf3a92e3687b9d4bdf1ac03b",
+    "semantic_hash": "bbd9907edf3a92e3687b9d4bdf1ac03b"
+  },
+  "supabase/setup.sql": {
+    "mtime": 1797614768.3146424,
+    "seen": 1797615029.591619,
+    "ast_hash": "85c9bb0730c1c21de56a09504c0c10c8",
+    "semantic_hash": "85c9bb0730c1c21de56a09504c0c10c8"
+  },
+  "supabase/tests/db_tests.sql": {
+    "mtime": 1797614768.3146424,
+    "seen": 1797615029.5916197,
+    "ast_hash": "83e80cd7f387a1f408684c24e709f04c",
+    "semantic_hash": "83e80cd7f387a1f408684c24e709f04c"
+  },
+  "supabase/tests/local_bootstrap.sql": {
+    "mtime": 1797614768.3157537,
+    "seen": 1797615029.591621,
+    "ast_hash": "78f911566a252bb71bde9f5456f514e4",
+    "semantic_hash": "78f911566a252bb71bde9f5456f514e4"
+  },
+  "supabase/tests/run_db_tests.sh": {
+    "mtime": 1797614768.3157537,
+    "seen": 1797615029.5916214,
+    "ast_hash": "2c61659089c7809513fbef02edbbcd5b",
+    "semantic_hash": "2c61659089c7809513fbef02edbbcd5b"
+  },
+  "supabase/upgrades/add_daily_menu.sql": {
+    "mtime": 1797614768.3157537,
+    "seen": 1797615029.5916224,
+    "ast_hash": "afe736799df80709eb954bb6245d0d7f",
+    "semantic_hash": "afe736799df80709eb954bb6245d0d7f"
+  },
+  "supabase/upgrades/add_sales_by_item.sql": {
+    "mtime": 1797614768.3158398,
+    "seen": 1797615029.5916228,
+    "ast_hash": "687611aeb52d8e4292c7b806c9416d53",
+    "semantic_hash": "687611aeb52d8e4292c7b806c9416d53"
+  },
+  "supabase/upgrades/add_store_registration.sql": {
+    "mtime": 1797614768.3158398,
+    "seen": 1797615029.5916238,
+    "ast_hash": "32e9cb705dd6e428f7a94705ba499c48",
+    "semantic_hash": "32e9cb705dd6e428f7a94705ba499c48"
+  },
+  "supabase/upgrades/add_user_access.sql": {
+    "mtime": 1797614768.3158398,
+    "seen": 1797615029.5916247,
+    "ast_hash": "f5b3173491d3f1a2226466a98ac869bc",
+    "semantic_hash": "f5b3173491d3f1a2226466a98ac869bc"
+  },
+  "supabase/upgrades/cashier_only.sql": {
+    "mtime": 1797614768.3158398,
+    "seen": 1797615029.591626,
+    "ast_hash": "135123645122d2f4df3547b7f282d8f2",
+    "semantic_hash": "135123645122d2f4df3547b7f282d8f2"
+  },
+  "web/css/menu.css": {
+    "mtime": 1797614768.3159857,
+    "seen": 1797615029.5916266,
+    "ast_hash": "58e2abf987f9b2408ac44850b7e344af",
+    "semantic_hash": "58e2abf987f9b2408ac44850b7e344af"
+  },
+  "web/css/styles.css": {
+    "mtime": 1797614768.316018,
+    "seen": 1797615029.5916276,
+    "ast_hash": "8cb224957fbf14e7a745f6996338f2c3",
+    "semantic_hash": "8cb224957fbf14e7a745f6996338f2c3"
+  },
+  "web/js/api.js": {
+    "mtime": 1797614768.316018,
+    "seen": 1797615029.5916283,
+    "ast_hash": "792cf74a25e963ad348d654a1026f571",
+    "semantic_hash": "792cf74a25e963ad348d654a1026f571"
+  },
+  "web/js/btprinter.js": {
+    "mtime": 1797614768.3162177,
+    "seen": 1797615029.5916288,
+    "ast_hash": "9883988c7d13d9f4bba674e2888cfa4b",
+    "semantic_hash": "9883988c7d13d9f4bba674e2888cfa4b"
+  },
+  "web/js/chart.js": {
+    "mtime": 1797614768.3162177,
+    "seen": 1797615029.5916297,
+    "ast_hash": "cc870a94c3503155a026599bf45bf05e",
+    "semantic_hash": "cc870a94c3503155a026599bf45bf05e"
+  },
+  "web/js/config.js": {
+    "mtime": 1797614768.3162177,
+    "seen": 1797615029.5916302,
+    "ast_hash": "9ef6b96aed78147ec3b6f2ea85782d57",
+    "semantic_hash": "9ef6b96aed78147ec3b6f2ea85782d57"
+  },
+  "web/js/firebase.js": {
+    "mtime": 1797614768.3162177,
+    "seen": 1797615029.5916314,
+    "ast_hash": "0393b039fff85a1ffb8972e6320a01e3",
+    "semantic_hash": "0393b039fff85a1ffb8972e6320a01e3"
+  },
+  "web/js/layout.js": {
+    "mtime": 1797614768.3162177,
+    "seen": 1797615029.5916321,
+    "ast_hash": "9c56a786743ff806e12f3d427acb1da2",
+    "semantic_hash": "9c56a786743ff806e12f3d427acb1da2"
+  },
+  "web/js/main.js": {
+    "mtime": 1797614768.3162177,
+    "seen": 1797615029.5916328,
+    "ast_hash": "490205e22c3ee1542d9128f5aaa6f4f5",
+    "semantic_hash": "490205e22c3ee1542d9128f5aaa6f4f5"
+  },
+  "web/js/native.js": {
+    "mtime": 1797614768.3162177,
+    "seen": 1797615029.5916336,
+    "ast_hash": "7db2a4c01d1fee48f1eecc61ab9be2ff",
+    "semantic_hash": "7db2a4c01d1fee48f1eecc61ab9be2ff"
+  },
+  "web/js/pages/auth.js": {
+    "mtime": 1797614768.3162177,
+    "seen": 1797615029.5916345,
+    "ast_hash": "2b2a4fb53531bd7ba9816bbf5e8eb46c",
+    "semantic_hash": "2b2a4fb53531bd7ba9816bbf5e8eb46c"
+  },
+  "web/js/pages/cashier.js": {
+    "mtime": 1797614768.3165767,
+    "seen": 1797615029.5916352,
+    "ast_hash": "38e53cdd7a27dd2f416f49e664a98ef8",
+    "semantic_hash": "38e53cdd7a27dd2f416f49e664a98ef8"
+  },
+  "web/js/pages/dashboard.js": {
+    "mtime": 1797614768.3165767,
+    "seen": 1797615029.5916357,
+    "ast_hash": "66a1d435985a8be6da7a40701ca06e45",
+    "semantic_hash": "66a1d435985a8be6da7a40701ca06e45"
+  },
+  "web/js/pages/expenses.js": {
+    "mtime": 1797614768.3165767,
+    "seen": 1797615029.5916364,
+    "ast_hash": "aa7bee267fcec97ff5fd3458a179ad99",
+    "semantic_hash": "aa7bee267fcec97ff5fd3458a179ad99"
+  },
+  "web/js/pages/inventory.js": {
+    "mtime": 1797614768.3165767,
+    "seen": 1797615029.5916371,
+    "ast_hash": "e1d59246270b3ff4bd450e82cf30663e",
+    "semantic_hash": "e1d59246270b3ff4bd450e82cf30663e"
+  },
+  "web/js/pages/menu.js": {
+    "mtime": 1797614768.3165767,
+    "seen": 1797615029.5916383,
+    "ast_hash": "2077db22a4feab0bd8e169b7cd87a01e",
+    "semantic_hash": "2077db22a4feab0bd8e169b7cd87a01e"
+  },
+  "web/js/pages/products.js": {
+    "mtime": 1797614768.3165767,
+    "seen": 1797615029.5916402,
+    "ast_hash": "e6863c126d443669ba062662f0c5c784",
+    "semantic_hash": "e6863c126d443669ba062662f0c5c784"
+  },
+  "web/js/pages/reports.js": {
+    "mtime": 1797614768.3165767,
+    "seen": 1797615029.5916412,
+    "ast_hash": "0fed935bddccc4a2d65bd97f8a361ebf",
+    "semantic_hash": "0fed935bddccc4a2d65bd97f8a361ebf"
+  },
+  "web/js/pages/sales.js": {
+    "mtime": 1797614768.3165767,
+    "seen": 1797615029.591642,
+    "ast_hash": "b9d8210a1ec707ee7657a340a765e037",
+    "semantic_hash": "b9d8210a1ec707ee7657a340a765e037"
+  },
+  "web/js/pages/settings.js": {
+    "mtime": 1797614768.3165767,
+    "seen": 1797615029.5916426,
+    "ast_hash": "8e3df968c65f2f69e97027cceaddd5fe",
+    "semantic_hash": "8e3df968c65f2f69e97027cceaddd5fe"
+  },
+  "web/js/pages/users.js": {
+    "mtime": 1797614768.3165767,
+    "seen": 1797615029.591643,
+    "ast_hash": "b4968db9e5386324406e7bd447284d4e",
+    "semantic_hash": "b4968db9e5386324406e7bd447284d4e"
+  },
+  "web/js/public-menu.js": {
+    "mtime": 1797614768.3165767,
+    "seen": 1797615029.591644,
+    "ast_hash": "9ab06c3ac7cbca159cf2993780e34763",
+    "semantic_hash": "9ab06c3ac7cbca159cf2993780e34763"
+  },
+  "web/js/receipt.js": {
+    "mtime": 1797614768.3165767,
+    "seen": 1797615029.5916448,
+    "ast_hash": "491e90ea4935f250d83ccb109c211271",
+    "semantic_hash": "491e90ea4935f250d83ccb109c211271"
+  },
+  "web/js/scanner.js": {
+    "mtime": 1797614768.3165767,
+    "seen": 1797615029.5916455,
+    "ast_hash": "26ed9cede97ade33bb6891b8ab9d8269",
+    "semantic_hash": "26ed9cede97ade33bb6891b8ab9d8269"
+  },
+  "web/js/session.js": {
+    "mtime": 1797614768.3165767,
+    "seen": 1797615029.5916462,
+    "ast_hash": "2544804f994b4a3c198cd2254b5bda27",
+    "semantic_hash": "2544804f994b4a3c198cd2254b5bda27"
+  },
+  "web/js/util.js": {
+    "mtime": 1797614768.3165767,
+    "seen": 1797615029.591647,
+    "ast_hash": "e1546d8b6018150b4bf5fcedb00e4fc3",
+    "semantic_hash": "e1546d8b6018150b4bf5fcedb00e4fc3"
+  },
+  "web/vendor/zxing-browser.min.js": {
+    "mtime": 1797614768.3177137,
+    "seen": 1797615029.5916474,
+    "ast_hash": "5d66d86daf6d68a8fbc495f559d70e45",
+    "semantic_hash": "5d66d86daf6d68a8fbc495f559d70e45"
+  },
+  "README.md": {
+    "mtime": 1797614768.3117018,
+    "seen": 1797615029.5916483,
+    "ast_hash": "60a5bf058bd13e23e1dbf536b9a5872f",
+    "semantic_hash": "60a5bf058bd13e23e1dbf536b9a5872f"
+  },
+  "index.html": {
+    "mtime": 1797614768.314064,
+    "seen": 1797615029.591649,
+    "ast_hash": "a5ea647978efbc8011e37575d0c5fc91",
+    "semantic_hash": "a5ea647978efbc8011e37575d0c5fc91"
+  },
+  "web/index.html": {
+    "mtime": 1797614768.316018,
+    "seen": 1797615029.5916495,
+    "ast_hash": "643036905f64949183ba389b0340356f",
+    "semantic_hash": "643036905f64949183ba389b0340356f"
+  },
+  "web/menu.html": {
+    "mtime": 1797614768.3165767,
+    "seen": 1797615029.5916502,
+    "ast_hash": "2ed775309cad3d49525392842d0ade87",
+    "semantic_hash": "2ed775309cad3d49525392842d0ade87"
+  }
+}
