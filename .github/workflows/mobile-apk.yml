@@ -1,0 +1,80 @@
+# Builds the React Native app (mobile/) and publishes the APK as a downloadable file
+# on the repository's Releases page ("mobile-apk-latest").
+#
+# Google sign-in: set the repository variable GOOGLE_WEB_CLIENT_ID (Settings > Secrets
+# and variables > Actions > Variables) to the Firebase "Web client" OAuth ID. Without it
+# the app still builds; the Google button is hidden and email + password works.
+name: Build React Native APK
+
+on:
+  push:
+    branches: [main, claude/serene-pasteur-urhhkf]
+    paths: ['mobile/**', '.github/workflows/mobile-apk.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: mobile-apk
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    defaults:
+      run:
+        working-directory: mobile
+    env:
+      EXPO_NO_TELEMETRY: 1
+      EXPO_PUBLIC_GOOGLE_WEB_CLIENT_ID: ${{ vars.GOOGLE_WEB_CLIENT_ID }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: mobile/package-lock.json
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+          cache: gradle
+      - name: Install dependencies
+        run: npm ci
+      - name: Typecheck and lint
+        run: |
+          npx tsc --noEmit
+          npx expo lint
+      - name: Generate the Android project
+        run: npx expo prebuild --platform android --no-install
+      - name: Build APK
+        run: |
+          cd android
+          ./gradlew assembleRelease --no-daemon --stacktrace
+          cp app/build/outputs/apk/release/app-release.apk "$GITHUB_WORKSPACE/POS-Mobile.apk"
+      - name: Signing key fingerprint (for Firebase Google sign-in)
+        id: sha
+        run: |
+          SHA1=$(keytool -list -v -keystore android/app/debug.keystore -storepass android -alias androiddebugkey | awk '/SHA1:/ {print $2}')
+          echo "sha1=$SHA1" >> "$GITHUB_OUTPUT"
+          echo "SHA-1: $SHA1"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: POS-Mobile-apk
+          path: POS-Mobile.apk
+      - name: Publish download link (Releases > mobile-apk-latest)
+        working-directory: .
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SHA1: ${{ steps.sha.outputs.sha1 }}
+        run: |
+          gh release delete mobile-apk-latest --cleanup-tag --yes || true
+          gh release create mobile-apk-latest POS-Mobile.apk --prerelease --target "$GITHUB_SHA" \
+            --title "POS System – React Native app (latest build)" \
+            --notes "Install on Android: download POS-Mobile.apk, open it, and allow installing from this source.
+
+          Test build signed with the standard React Native debug key. For Google sign-in, add an Android app in Firebase with package name com.pointofsale.mobile and SHA-1 $SHA1.
+
+          Built from commit $GITHUB_SHA."

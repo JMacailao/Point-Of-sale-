@@ -30,6 +30,10 @@ cp .env.example .env.local   # then fill in EXPO_PUBLIC_GOOGLE_WEB_CLIENT_ID
 npx expo run:android         # needs Android Studio / an Android device
 ```
 
+**Download:** every push to `mobile/` builds an APK on GitHub (workflow *Build React Native APK*) and
+publishes it under **Releases → mobile-apk-latest** as `POS-Mobile.apk`. Set the repository variable
+`GOOGLE_WEB_CLIENT_ID` to turn on Google sign-in in that build.
+
 Or build in the cloud with EAS (no Android Studio needed):
 
 ```bash
